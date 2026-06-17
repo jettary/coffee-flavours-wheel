@@ -1,0 +1,610 @@
+{
+  "title": "Coffee Flavours Wheel",
+  "color": "#ffffff",
+  "size": 20,
+  "children": [
+    {
+      "title": "Цветочный",
+      "color": "#da0d68",
+      "size": 20,
+      "children": [
+        {
+          "title": "Цветочный",
+          "color": "#e0719c",
+          "size": 25,
+          "children": [
+            {
+              "title": "Жасмин",
+              "color": "#f7f1bd",
+              "size": 20
+            },
+            {
+              "title": "Роза",
+              "color": "#ef5a78",
+              "size": 20
+            },
+            {
+              "title": "Ромашка",
+              "color": "#f99e1b",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Чёрный чай",
+          "color": "#975e6d",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "title": "Фруктовый",
+      "color": "#da1d23",
+      "size": 20,
+      "children": [
+        {
+          "title": "Другие/Фрукты",
+          "color": "#f2684c",
+          "size": 25,
+          "children": [
+            {
+              "title": "Ананас",
+              "color": "#f89a1c",
+              "size": 20
+            },
+            {
+              "title": "Виноград",
+              "color": "#aeb92c",
+              "size": 20
+            },
+            {
+              "title": "Вишня",
+              "color": "#e73451",
+              "size": 20
+            },
+            {
+              "title": "Гранат",
+              "color": "#e65656",
+              "size": 20
+            },
+            {
+              "title": "Груша",
+              "color": "#baa635",
+              "size": 20
+            },
+            {
+              "title": "Кокос",
+              "color": "#d07c36",
+              "size": 20
+            },
+            {
+              "title": "Персик",
+              "color": "#f68a5c",
+              "size": 20
+            },
+            {
+              "title": "Яблоко",
+              "color": "#4eb947",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Сухофрукты",
+          "color": "#c94a44",
+          "size": 22,
+          "children": [
+            {
+              "title": "Изюм",
+              "color": "#b53b54",
+              "size": 20
+            },
+            {
+              "title": "Чернослив",
+              "color": "#a5446f",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Цитрусовые",
+          "color": "#f7a129",
+          "size": 22,
+          "children": [
+            {
+              "title": "Апельсин",
+              "color": "#e2631e",
+              "size": 20
+            },
+            {
+              "title": "Грейпфрут",
+              "color": "#f26355",
+              "size": 20
+            },
+            {
+              "title": "Лайм",
+              "color": "#7eb138",
+              "size": 20
+            },
+            {
+              "title": "Лимон",
+              "color": "#fde402",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Ягоды",
+          "color": "#dd4c51",
+          "size": 25,
+          "children": [
+            {
+              "title": "Ежевика",
+              "color": "#3e0317",
+              "size": 20
+            },
+            {
+              "title": "Клубника",
+              "color": "#ef2d36",
+              "size": 20
+            },
+            {
+              "title": "Малина",
+              "color": "#e52968",
+              "size": 20
+            },
+            {
+              "title": "Черника",
+              "color": "#6469b0",
+              "size": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Кислый",
+      "color": "#ebb40d",
+      "size": 25,
+      "children": [
+        {
+          "title": "Алкоголь",
+          "color": "#b09733",
+          "size": 25,
+          "children": [
+            {
+              "title": "Вино",
+              "color": "#8f1b53",
+              "size": 20
+            },
+            {
+              "title": "Виски",
+              "color": "#b34039",
+              "size": 20
+            },
+            {
+              "title": "Забродивший",
+              "color": "#ba9232",
+              "size": 20
+            },
+            {
+              "title": "Перезрелый",
+              "color": "#8b6439",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Кислый",
+          "color": "#e1c315",
+          "size": 25,
+          "children": [
+            {
+              "title": "Изовалериановая",
+              "color": "#8eb646",
+              "size": 20
+            },
+            {
+              "title": "Кислый запах",
+              "color": "#9ea718",
+              "size": 20
+            },
+            {
+              "title": "Лимонная кислота",
+              "color": "#faef08",
+              "size": 20
+            },
+            {
+              "title": "Масляная кислота",
+              "color": "#d0b34f",
+              "size": 20
+            },
+            {
+              "title": "Уксусная кислота",
+              "color": "#94a770",
+              "size": 20
+            },
+            {
+              "title": "Яблочная кислота",
+              "color": "#c1ba09",
+              "size": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Сладкий",
+      "color": "#e65832",
+      "size": 23,
+      "children": [
+        {
+          "title": "В целом сладкий",
+          "color": "#e75b68",
+          "size": 13
+        },
+        {
+          "title": "Ванилин",
+          "color": "#f37674",
+          "size": 14
+        },
+        {
+          "title": "Ваниль",
+          "color": "#f89a80",
+          "size": 14
+        },
+        {
+          "title": "Сахар/коричневый",
+          "color": "#d45a59",
+          "size": 25,
+          "children": [
+            {
+              "title": "Карамель",
+              "color": "#d78823",
+              "size": 20
+            },
+            {
+              "title": "Кленовый сироп",
+              "color": "#ae341f",
+              "size": 20
+            },
+            {
+              "title": "Мёд",
+              "color": "#da5c1f",
+              "size": 20
+            },
+            {
+              "title": "Меласса",
+              "color": "#310c0f",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Сладкий запах",
+          "color": "#d0545f",
+          "size": 14
+        }
+      ]
+    },
+    {
+      "title": "Пряный",
+      "color": "#ad213e",
+      "size": 21,
+      "children": [
+        {
+          "title": "Перец",
+          "color": "#cc3c42",
+          "size": 14
+        },
+        {
+          "title": "Печёные/пряности",
+          "color": "#b14d57",
+          "size": 20,
+          "children": [
+            {
+              "title": "Анис",
+              "color": "#c78935",
+              "size": 20
+            },
+            {
+              "title": "Гвоздика",
+              "color": "#a16c5a",
+              "size": 20
+            },
+            {
+              "title": "Корица",
+              "color": "#e5762e",
+              "size": 20
+            },
+            {
+              "title": "Мускат",
+              "color": "#8c292c",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Пикантный",
+          "color": "#794652",
+          "size": 13
+        }
+      ]
+    },
+    {
+      "title": "Жареный",
+      "color": "#c94930",
+      "size": 20,
+      "children": [
+        {
+          "title": "Горелый",
+          "color": "#be8663",
+          "size": 25,
+          "children": [
+            {
+              "title": "Дымный",
+              "color": "#a1743b",
+              "size": 20
+            },
+            {
+              "title": "Едкий",
+              "color": "#b9a449",
+              "size": 20
+            },
+            {
+              "title": "Пепельный",
+              "color": "#899893",
+              "size": 20
+            },
+            {
+              "title": "Печёный",
+              "color": "#894810",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Злаки",
+          "color": "#ddaf61",
+          "size": 25,
+          "children": [
+            {
+              "title": "Зерновой",
+              "color": "#b7906f",
+              "size": 20
+            },
+            {
+              "title": "Солод",
+              "color": "#eb9d5e",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Табак",
+          "color": "#dfbd7e",
+          "size": 14
+        },
+        {
+          "title": "Табак для трубки",
+          "color": "#caa465",
+          "size": 13
+        }
+      ]
+    },
+    {
+      "title": "Какао/Ореховый",
+      "color": "#a87b64",
+      "size": 14,
+      "children": [
+        {
+          "title": "Какао",
+          "color": "#bb764c",
+          "size": 20,
+          "children": [
+            {
+              "title": "Тёмный шоколад",
+              "color": "#470603",
+              "size": 20
+            },
+            {
+              "title": "Шоколад",
+              "color": "#692a19",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Ореховый",
+          "color": "#c78869",
+          "size": 25,
+          "children": [
+            {
+              "title": "Арахис",
+              "color": "#d4ad13",
+              "size": 20
+            },
+            {
+              "title": "Миндаль",
+              "color": "#c89f83",
+              "size": 20
+            },
+            {
+              "title": "Фундук",
+              "color": "#9d5433",
+              "size": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Растительный",
+      "color": "#197a2f",
+      "size": 17,
+      "children": [
+        {
+          "title": "Бобовый",
+          "color": "#5e9a80",
+          "size": 13
+        },
+        {
+          "title": "Зелень",
+          "color": "#3aa255",
+          "size": 25,
+          "children": [
+            {
+              "title": "Пряные травы",
+              "color": "#7ac141",
+              "size": 20
+            },
+            {
+              "title": "Растительный",
+              "color": "#27b44b",
+              "size": 20
+            },
+            {
+              "title": "Сено",
+              "color": "#a3a830",
+              "size": 20
+            },
+            {
+              "title": "Тёмная зелень",
+              "color": "#048549",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Оливковое масло",
+          "color": "#a2b028",
+          "size": 13
+        },
+        {
+          "title": "Сырые продукты",
+          "color": "#708933",
+          "size": 20,
+          "children": [
+            {
+              "title": "Незрелый",
+              "color": "#a2bc2b",
+              "size": 20
+            },
+            {
+              "title": "Свежый",
+              "color": "#03a653",
+              "size": 20
+            },
+            {
+              "title": "Стручковый горох",
+              "color": "#62aa3c",
+              "size": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Другие",
+      "color": "#0aa3b5",
+      "size": 25,
+      "children": [
+        {
+          "title": "Бумажный/Затхлый",
+          "color": "#9db2b7",
+          "size": 25,
+          "children": [
+            {
+              "title": "Бумажный",
+              "titleColor": "#000",
+              "color": "#fffef4",
+              "size": 20
+            },
+            {
+              "title": "Древесный",
+              "color": "#744f02",
+              "size": 20
+            },
+            {
+              "title": "Животный",
+              "color": "#9d977f",
+              "size": 20
+            },
+            {
+              "title": "Затхлый",
+              "color": "#8b8c90",
+              "size": 20
+            },
+            {
+              "title": "Затхлый/Земельный",
+              "color": "#988847",
+              "size": 20
+            },
+            {
+              "title": "Затхлый/Пыльный",
+              "color": "#c9b583",
+              "size": 20
+            },
+            {
+              "title": "Затхлый/Сырой",
+              "color": "#a3a36f",
+              "size": 20
+            },
+            {
+              "title": "Картонный",
+              "color": "#bdb175",
+              "size": 20
+            },
+            {
+              "title": "Мясной/Бульонный",
+              "color": "#cc7b6a",
+              "size": 20
+            },
+            {
+              "title": "Фенольный",
+              "color": "#db646a",
+              "size": 20
+            }
+          ]
+        },
+        {
+          "title": "Химический",
+          "color": "#76c0cb",
+          "size": 25,
+          "children": [
+            {
+              "title": "Горький",
+              "color": "#80a89d",
+              "size": 20
+            },
+            {
+              "title": "Латекс",
+              "color": "#5e777b",
+              "size": 20
+            },
+            {
+              "title": "Медицинский",
+              "color": "#7a9bae",
+              "size": 20
+            },
+            {
+              "title": "Нефтяной",
+              "color": "#039fb8",
+              "size": 20
+            },
+            {
+              "title": "Резина",
+              "color": "#120c0c",
+              "size": 20
+            },
+            {
+              "title": "Солёный",
+              "color": "#def2fd",
+              "size": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

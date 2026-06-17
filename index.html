@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Coffee Flavours Wheel</title>
+  <style>
+    html, body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    svg { font-family: 'Helvetica Neue', Arial, sans-serif; overflow: visible; }
+  </style>
+</head>
+<body>
+<svg id="wheel" width="1000" height="1000" viewBox="0 0 1000 1000"></svg>
+<script>
+(function () {
+  const CX = 500, CY = 500;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('wheel');
+
+  /* ── leaf counting ──────────────────────────────────────────────── */
+  function leaves(node) {
+    if (!node.children || !node.children.length) return 1;
+    return node.children.reduce((s, c) => s + leaves(c), 0);
+  }
+
+  /* ── SVG helpers ────────────────────────────────────────────────── */
+  function el(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    for (const k of Object.keys(attrs)) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function pt(r, a) {
+    return (CX + r * Math.cos(a)).toFixed(2) + ',' + (CY + r * Math.sin(a)).toFixed(2);
+  }
+
+  // Split titles containing "/" across two lines, centered at y=0
+  function applyTitle(t, title, fs) {
+    if (!title.includes('/')) {
+      t.textContent = title;
+      return;
+    }
+    t.removeAttribute('dominant-baseline');
+    const [a, b] = title.split('/');
+    const off = (fs * 0.65).toFixed(1);
+    [[a, -off], [b, off]].forEach(([text, y]) => {
+      const s = document.createElementNS(NS, 'tspan');
+      s.setAttribute('x', '0');
+      s.setAttribute('y', String(y));
+      s.textContent = text;
+      t.appendChild(s);
+    });
+  }
+
+  function arcPath(ri, ro, a0, a1) {
+    const lg = (a1 - a0) > Math.PI ? 1 : 0;
+    if (ri < 1) {
+      return `M ${CX},${CY} L ${pt(ro,a0)} A ${ro},${ro} 0 ${lg} 1 ${pt(ro,a1)} Z`;
+    }
+    return [
+      `M ${pt(ri,a0)}`,
+      `L ${pt(ro,a0)}`,
+      `A ${ro},${ro} 0 ${lg} 1 ${pt(ro,a1)}`,
+      `L ${pt(ri,a1)}`,
+      `A ${ri},${ri} 0 ${lg} 0 ${pt(ri,a0)}`,
+      'Z'
+    ].join(' ');
+  }
+
+  /* ── render ─────────────────────────────────────────────────────── */
+  function render(data) {
+    svg.innerHTML = '';
+
+    const N    = leaves(data);
+    const STEP = 2 * Math.PI / N;
+
+    // Level 3: arc-width at inner edge equals radial depth
+    //   depth = R3_IN * STEP  →  R3_OUT = R3_IN (1 + STEP)
+    const R3_OUT = 420;
+    const R3_IN  = R3_OUT / (1 + STEP);
+    const R2_OUT = R3_IN;
+    const R1_OUT = 190;
+    const R0     = 65;
+    const LABEL  = R3_OUT + 8;
+
+    const layerPaths = el('g', {});
+    const layerText  = el('g', { transform: `translate(${CX},${CY})` });
+    svg.appendChild(layerPaths);
+    svg.appendChild(layerText);
+
+    function walk(node, depth, a0, leafCount) {
+      const a1   = a0 + leafCount * STEP;
+      const aMid = (a0 + a1) / 2;
+      const span = a1 - a0;
+      const deg  = +(aMid * 180 / Math.PI).toFixed(3);
+      const flip = Math.cos(aMid) < 0;
+      const fs   = node.size || 11;
+
+      if (depth === 0) {
+        layerPaths.appendChild(el('circle', { cx: CX, cy: CY, r: R0, fill: '#ffffff' }));
+
+      } else if (depth <= 3) {
+        const ri = [0, R0, R1_OUT, R3_IN][depth];
+        const ro = [0, R1_OUT, R2_OUT, R3_OUT][depth];
+
+        layerPaths.appendChild(el('path', {
+          d: arcPath(ri, ro, a0, a1),
+          fill: node.color || '#888',
+          stroke: '#fff',
+          'stroke-width': 0.5,
+          'stroke-linejoin': 'round'
+        }));
+
+        if (depth === 1 || depth === 2) {
+          const midR = (ri + ro) / 2;
+          if (midR * span > fs * 1.5) {
+            const textR  = depth === 2 ? ro - 20 : midR;
+            const anchor = depth === 2 ? (flip ? 'start' : 'end') : 'middle';
+            const g = el('g', { transform: `rotate(${deg}) translate(${textR.toFixed(2)}) rotate(${flip ? 180 : 0})` });
+            const t = el('text', { x: 0, y: 0, fill: node.titleColor || 'white', 'font-size': fs, 'text-anchor': anchor, 'dominant-baseline': 'middle' });
+            applyTitle(t, node.title, fs);
+            g.appendChild(t);
+            layerText.appendChild(g);
+          }
+
+        } else if (depth === 3) {
+          const g = el('g', { transform: `rotate(${deg}) translate(${LABEL.toFixed(2)}) rotate(${flip ? 180 : 0})` });
+          const t = el('text', { x: 0, y: 0, fill: node.titleColor || node.color, 'font-size': fs, 'text-anchor': flip ? 'end' : 'start', 'dominant-baseline': 'middle' });
+          t.textContent = node.title;
+          g.appendChild(t);
+          layerText.appendChild(g);
+        }
+      }
+
+      if (node.children && node.children.length) {
+        let a = a0;
+        for (const child of node.children) {
+          const cl = leaves(child);
+          walk(child, depth + 1, a, cl);
+          a += cl * STEP;
+        }
+      }
+    }
+
+    walk(data, 0, -Math.PI / 2, N);
+  }
+
+  /* ── load & draw ─────────────────────────────────────────────────── */
+  fetch('./coffee-flavours-wheel.json')
+    .then(r => r.json())
+    .then(render);
+})();
+</script>
+</body>
+</html>
